@@ -17,8 +17,15 @@
         <thead><tr><th>Tanggal</th><th>Pengguna</th><th>Catatan</th><th>Kategori</th><th class="kanan">Jumlah</th></tr></thead>
         <tbody>
         @forelse ($transaksi as $t)
-            <tr><td>{{ $t->date->format('d/m/Y') }}</td><td>{{ $t->user->name }}</td><td>{{ $t->note }}</td><td>{{ $t->category->name }}</td>
-                <td class="kanan {{ $t->type === 'masuk' ? 'hijau' : '' }}">{{ $t->type === 'masuk' ? '+' : '-' }}@rp($t->amount)</td></tr>
+            <tr>
+    <td>{{ $t->date->format('d/m/Y') }}</td>
+    <td>{{ $t->user?->name ?? 'Pengguna tidak ditemukan' }}</td>
+    <td>{{ $t->note ?? '-' }}</td>
+    <td>{{ $t->category?->name ?? 'Kategori tidak ditemukan' }}</td>
+    <td class="kanan {{ $t->type === 'masuk' ? 'hijau' : '' }}">
+        {{ $t->type === 'masuk' ? '+' : '-' }}@rp($t->amount)
+    </td>
+</tr>
         @empty
             <tr><td colspan="5" class="redup">Tidak ada transaksi.</td></tr>
         @endforelse

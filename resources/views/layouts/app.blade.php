@@ -14,15 +14,48 @@
             <span>{{ $namaAplikasi }}</span>
         </div>
         @auth
-            @php
-                $menu = auth()->user()->isAdmin()
-                    ? ['admin.dashboard' => ['Dashboard', 'admin.dashboard'], 'admin.pengguna.index' => ['Pengguna', 'admin.pengguna.*'], 'admin.kategori.index' => ['Kategori', 'admin.kategori.*'], 'admin.transaksi' => ['Transaksi', 'admin.transaksi'], 'admin.anggaran' => ['Anggaran', 'admin.anggaran'], 'admin.laporan' => ['Laporan', 'admin.laporan'], 'admin.pengaturan' => ['Pengaturan', 'admin.pengaturan']]
-                    : ['beranda' => ['Beranda', 'beranda'], 'ringkasan' => ['Ringkasan', 'ringkasan'], 'transaksi.index' => ['Transaksi', 'transaksi.*'], 'anggaran.index' => ['Anggaran', 'anggaran.*'], 'analisis' => ['Analisis', 'analisis']];
-            @endphp
-            <nav aria-label="Menu utama">
-                @foreach ($menu as $rute => [$teks, $pola])
-                    <a href="{{ route($rute) }}" @class(['aktif' => request()->routeIs($pola)])>{{ $teks }}</a>
-                @endforeach
+@php
+    $menu = auth()->user()->isAdmin()
+        ? [
+            'admin.dashboard' => [
+                'Dashboard Admin',
+                'admin.dashboard',
+                '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'
+            ],
+            'admin.pengguna.index' => [
+                'Data Pengguna',
+                'admin.pengguna.*',
+                '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
+            ],
+            'admin.pengaturan' => [
+                'Pengaturan Admin',
+                'admin.pengaturan',
+                '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8z"/>'
+            ],
+        ]
+        : [
+            'beranda' => ['Beranda', 'beranda', ''],
+            'ringkasan' => ['Ringkasan', 'ringkasan', ''],
+            'transaksi.index' => ['Transaksi', 'transaksi.*', ''],
+            'anggaran.index' => ['Anggaran', 'anggaran.*', ''],
+            'analisis' => ['Analisis', 'analisis', '']
+        ];
+@endphp
+            
+<nav aria-label="Menu utama">
+    @foreach ($menu as $rute => [$teks, $pola, $ikon])
+        <a href="{{ route($rute) }}" @class(['aktif' => request()->routeIs($pola)])>
+            @if ($ikon)
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    {!! $ikon !!}
+                </svg>
+            @endif
+            <span>{{ $teks }}</span>
+        </a>
+    @endforeach
                 <form method="POST" action="{{ route('logout') }}" onsubmit="return confirm('Logout dari sistem?')">
                     @csrf
                     <button type="submit">Logout</button>

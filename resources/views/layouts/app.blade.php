@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('judul', 'Beranda') - {{ $namaAplikasi }}</title>
     <link rel="stylesheet" href="{{ asset('css/duitaman.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/liquid-glass.css') }}">
 </head>
 
 <body>

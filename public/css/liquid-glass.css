@@ -1,0 +1,166 @@
+/* DuitAman - Liquid Glass. Dimuat SETELAH duitaman.css */
+
+:root {
+    --kaca: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.42));
+    --kaca-blur: blur(18px) saturate(170%);
+    --kaca-tepi: 1px solid rgba(255,255,255,.75);
+    --kaca-bayang: 0 10px 32px rgba(14,42,34,.12),
+                   inset 0 1px 0 rgba(255,255,255,.9),
+                   inset 0 -1px 0 rgba(255,255,255,.35);
+}
+
+/* Latar berwarna supaya efek kaca terlihat */
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 8% 18%, rgba(127,224,181,.65), transparent 34%),
+        radial-gradient(circle at 92% 30%, rgba(198,243,107,.55), transparent 32%),
+        radial-gradient(circle at 75% 88%, rgba(143,211,255,.50), transparent 36%),
+        radial-gradient(circle at 15% 85%, rgba(255,179,200,.40), transparent 32%),
+        #EAF5F0;
+    background-attachment: fixed;
+}
+
+/* Navbar */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,42,34,.72);
+    -webkit-backdrop-filter: var(--kaca-blur);
+    backdrop-filter: var(--kaca-blur);
+    border-bottom: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 8px 28px rgba(14,42,34,.18);
+}
+
+nav a, nav button { border-radius: 99px; transition: background .2s, box-shadow .2s; }
+
+nav a:hover {
+    background: rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+nav a.aktif, nav a.aktif:hover {
+    background: linear-gradient(160deg, rgba(190,248,222,.95), rgba(127,224,181,.85));
+    box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(127,224,181,.35);
+}
+
+nav button {
+    border-color: rgba(255,255,255,.4);
+    background: rgba(255,255,255,.08);
+}
+
+/* Kartu */
+.kartu {
+    background: var(--kaca);
+    -webkit-backdrop-filter: var(--kaca-blur);
+    backdrop-filter: var(--kaca-blur);
+    border: var(--kaca-tepi);
+    box-shadow: var(--kaca-bayang);
+}
+
+/* Kartu berisi popup: blur dimatikan supaya popup tetap memenuhi layar */
+.kartu:has(.modal-anggaran) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.modal-anggaran {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.modal-anggaran > .kartu { background: rgba(255,255,255,.90) !important; }
+
+.kartu.aman   { background: linear-gradient(135deg, rgba(214,244,230,.85), rgba(214,244,230,.50)); }
+.kartu.hampir { background: linear-gradient(135deg, rgba(255,240,196,.88), rgba(255,240,196,.52)); }
+.kartu.lewat  { background: linear-gradient(135deg, rgba(253,224,221,.88), rgba(253,224,221,.55)); }
+
+.kartu.gelap {
+    background: linear-gradient(135deg, rgba(20,80,62,.90), rgba(14,42,34,.86));
+    border-color: rgba(255,255,255,.22);
+    box-shadow: 0 14px 36px rgba(14,42,34,.28), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+/* Kartu yang warnanya ditulis langsung di Blade */
+.masalah .kartu { border: var(--kaca-tepi); }
+.masalah .kartu:nth-child(1) { background: rgba(255,218,198,.62) !important; }
+.masalah .kartu:nth-child(2) { background: rgba(255,234,160,.58) !important; }
+.masalah .kartu:nth-child(3) { background: rgba(249,207,222,.62) !important; }
+
+.kartu[style*="background:#0B6B53"] {
+    background: linear-gradient(135deg, rgba(18,132,102,.94), rgba(11,107,83,.86)) !important;
+    border-color: rgba(255,255,255,.3);
+}
+
+/* Hero beranda */
+.hero {
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: 0 20px 50px rgba(14,42,34,.25), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.hero a.kedua {
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.55);
+}
+
+/* Tombol */
+.tombol, button.tombol, .chip {
+    border-radius: 99px;
+    background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 55%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 14px rgba(14,42,34,.16);
+    transition: transform .15s, box-shadow .15s, filter .15s;
+}
+
+.hero a.tombol { border-radius: 99px; }
+
+.tombol:hover, .chip:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.tombol.garis, a.tombol.garis:hover, .tombol.bahaya { background-color: rgba(255,255,255,.55); }
+
+.chip { background-color: rgba(215,242,230,.8); border: var(--kaca-tepi); }
+
+/* Form */
+input, select {
+    background-color: rgba(255,255,255,.62);
+    border-color: rgba(78,112,101,.55);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 5px rgba(14,42,34,.07);
+}
+
+input:focus, select:focus { background-color: rgba(255,255,255,.92); }
+
+.pilih span { border-radius: 99px; }
+
+/* Notifikasi dan label */
+.notis {
+    border: var(--kaca-tepi);
+    box-shadow: var(--kaca-bayang);
+}
+
+.lencana { box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(255,255,255,.6); }
+
+/* Tabel, grafik, progress */
+th, td { border-bottom-color: rgba(14,42,34,.10); }
+
+.gulir thead th { background: rgba(244,251,248,.96); }
+
+.jalur {
+    background: rgba(14,42,34,.09);
+    box-shadow: inset 0 1px 3px rgba(14,42,34,.15);
+}
+
+.isi, .bar { box-shadow: inset 0 2px 0 rgba(255,255,255,.35); }
+
+.cincin > div {
+    background: rgba(255,255,255,.93);
+    box-shadow: inset 0 2px 8px rgba(14,42,34,.08);
+}
+
+@media print {
+    body { background: #fff; }
+    .kartu { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+}

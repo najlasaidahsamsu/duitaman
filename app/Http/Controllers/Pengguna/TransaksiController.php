@@ -18,7 +18,9 @@ class TransaksiController extends Controller
         $filter = $request->query('kategori');
 
         $transaksi = $keuangan->transaksiBulan($request->user(), $bulan)
+
             ->when($filter, fn($c) => $c->where('category_id', (int) $filter));
+
 
         $kategori = Category::orderBy('id')->get();
 
@@ -36,6 +38,7 @@ class TransaksiController extends Controller
             'filter'
         ));
     }
+
 
     public function export(Request $request, Keuangan $keuangan)
     {
@@ -83,6 +86,7 @@ class TransaksiController extends Controller
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
+
 
     public function store(Request $request)
     {

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('judul', 'Login')
 @section('isi')
+
     <section class="kartu login">
         <form method="POST" action="{{ route('login.proses') }}" class="tumpuk">
             @csrf

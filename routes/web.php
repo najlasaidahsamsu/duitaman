@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\Route;
 // Buka website -> Login
 Route::get('/', [AuthController::class, 'home'])->name('home');
 
-Route::middleware('guest')->group(function () {
-    // Login
+Route::middleware('guest')->group(function () {    // Login
     Route::get('/login', [AuthController::class, 'form'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
 
@@ -25,8 +24,10 @@ Route::middleware(['auth', 'role:pengguna'])->group(function () {
     Route::get('/beranda', [Pengguna\BerandaController::class, 'index'])->name('beranda');
     Route::get('/ringkasan', [Pengguna\RingkasanController::class, 'index'])->name('ringkasan');
     Route::get('/transaksi', [Pengguna\TransaksiController::class, 'index'])->name('transaksi.index');
+
     Route::get('/transaksi/export', [Pengguna\TransaksiController::class, 'export'])
         ->name('transaksi.export');
+
     Route::post('/transaksi', [Pengguna\TransaksiController::class, 'store'])->name('transaksi.store');
     Route::delete('/transaksi/{transaction}', [Pengguna\TransaksiController::class, 'destroy'])->name('transaksi.destroy');
     Route::get('/anggaran', [Pengguna\AnggaranController::class, 'index'])->name('anggaran.index');

@@ -39,7 +39,7 @@
                     <optgroup label="Kategori Bawaan">
                         @foreach ($kategori->where('type', 'keluar')->where('is_active', true) as $k)
                             <option value="kategori-{{ $k->id }}" @selected(old('target') === 'kategori-' . $k->id)>
-                                {{ $k->name }}
+                                {{ $namaKhusus[$k->id] ?? $k->name }}
                             </option>
                         @endforeach
                     </optgroup>
@@ -157,6 +157,7 @@
     </div>
     <script>
         const radio = document.querySelectorAll('input[name=type]');
+        document.getElementById('target').value = 'kategori-' + b.dataset.kategori;
 
         function aturKategori() {
             const masuk = document.querySelector('input[name=type]:checked').value === 'masuk';

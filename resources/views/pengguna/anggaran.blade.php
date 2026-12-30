@@ -211,7 +211,10 @@
                                     class="tumpuk">
                                     @csrf
                                     @method('PUT')
-
+                                    <div>
+                                        <label style="color:#17352D">Nama Anggaran</label>
+                                        <input type="text" name="custom_name" value="{{ $b->nama }}" maxlength="100" required>
+                                    </div>
                                     <div>
                                         <label for="edit-nominal-{{ $b->id }}" style="color:#17352D">
                                             Nominal Anggaran
@@ -248,7 +251,7 @@
                                         </button>
 
                                         <button type="button" class="tombol"
-                                            onclick="tutupModalAnggaran(document.getElementById('modal-anggaran-{{ $b->id }}'))"
+                                            onclick="tutupModalAnggaran(document.getElementById('modal-anggaran-{{ $b->custom ? 'c' : 'k' }}{{ $b->id }}'))"
                                             style="
                                             background:#e5e7eb;
                                             color:#374151;

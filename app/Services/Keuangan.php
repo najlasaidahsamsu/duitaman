@@ -39,7 +39,13 @@ class Keuangan
             $bulan->copy()->endOfMonth(),
         ])
         ->orderByDesc('date')
-        ->get();
+        ->get()->each(function ($t) use ($user) {
+    static $nama = [];
+    $nama[$user->id] ??= $this->namaKhusus($user);
+    if ($t->category && $nama[$user->id]->has($t->category_id)) {
+        $t->category->name = $nama[$user->id]->get($t->category_id);
+    }
+});;
 }
 
     /** Terpakai, batas, dan status tiap kategori pengeluaran. */
@@ -64,18 +70,19 @@ public function anggaran(User $user, Carbon $bulan): Collection
     $batas = $user->budgets()->pluck('limit_amount', 'category_id');
 
     // Anggaran berdasarkan kategori bawaan
+    $nama = $this->namaKhusus($user);
     $anggaranKategori = Category::where('type', 'keluar')
         ->orderBy('id')
         ->get()
         ->filter(fn ($k) => $k->is_active || $pakai->has($k->id))
-        ->map(function ($k) use ($pakai, $batas) {
+        ->map(function ($k) use ($pakai, $batas, $nama) {
             $terpakai = (int) $pakai->get($k->id, 0);
             $limit = (int) $batas->get($k->id, $k->default_limit);
             $level = self::level($terpakai, $limit);
 
             return (object) [
                 'id' => $k->id,
-                'nama' => $k->name,
+                'nama' => $nama->get($k->id, $k->name),
                 'warna' => $k->color,
                 'saran' => $k->tip,
                 'tetap' => $k->is_fixed,
@@ -182,4 +189,11 @@ public function anggaran(User $user, Carbon $bulan): Collection
             'proyeksi' => $proyeksi, 'hemat' => (int) round($proyeksi / 2, -3),
         ];
     }
+    public function namaKhusus(User $user): Collection
+{
+    return $user->budgets()
+        ->whereNotNull('category_id')
+        ->whereNotNull('custom_name')
+        ->pluck('custom_name', 'category_id');
+}
 }

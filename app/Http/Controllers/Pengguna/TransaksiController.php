@@ -29,8 +29,9 @@ class TransaksiController extends Controller
             ->whereNull('category_id')
             ->orderBy('custom_name')
             ->get();
-
+            $namaKhusus = $keuangan->namaKhusus($request->user());
         return view('pengguna.transaksi', compact(
+            'namaKhusus',
             'transaksi',
             'kategori',
             'anggaranPribadi',
